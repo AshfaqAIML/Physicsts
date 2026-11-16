@@ -215,3 +215,25 @@ it up automatically. The dimensions declared in `src/components/site/about.tsx`
 (`width`/`height`) must be updated in step with it to avoid layout shift, and
 `PORTRAIT_BLUR` there is a base64 LQIP generated from the image — regenerate it
 if you change the photo.
+
+
+
+
+
+
+
+
+
+
+---
+
+## 👤 Let's Connect
+
+**Ishfaq Dar | Data Analyst, Ai Engineer & Developer**
+
+📧 Email: [dar1.ishfaq36@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=dar1.ishfaq36@gmail.com)  
+💼 LinkedIn: [Ishfaq Dar](https://www.linkedin.com/in/ishfaq-dar-aaa277240/)  
+🐙 GitHub: [AshfaqAIML](https://github.com/AshfaqAIML)  
+🌐 Portfolio: [AI & ML Portfolio](https://ai-and-ml-portfolio.vercel.app/)  
+
+---
