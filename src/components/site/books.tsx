@@ -190,7 +190,6 @@ function useChapter(book: Book | null, index: number, active: boolean) {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantedFile]);
 
   // derive the render state from the requested chapter
