@@ -8,6 +8,7 @@ import {
   FlaskConical,
   History,
   Home,
+  LibraryBig,
   Mail,
   Moon,
   NotebookPen,
@@ -38,6 +39,7 @@ import { navItems } from "@/content/site";
 import { researchAreas } from "@/content/research";
 import { projects } from "@/content/projects";
 import { notes } from "@/content/notes";
+import { books } from "@/content/books";
 import { getMotionReduced, setMotionReduced } from "@/lib/motion-preference";
 
 /**
@@ -52,7 +54,7 @@ const emptySubscribe = () => () => {};
 const getMounted = () => true;
 const getServerMounted = () => false;
 
-const sectionIcons = [Home, Atom, Telescope, FolderGit2, BookOpen, NotebookPen, FlaskConical, Mail];
+const sectionIcons = [Home, Atom, Telescope, FolderGit2, BookOpen, LibraryBig, NotebookPen, FlaskConical, Mail];
 
 /* Recently-read essays — read from localStorage, never a blocker if the
    storage is unavailable. Kept in sync with the notebook's recorder via a
@@ -258,6 +260,30 @@ export function CommandPalette() {
               <span className="flex-1">{p.title}</span>
               <span aria-hidden="true" className="meta-num text-muted-foreground/70">
                 {String(i + 1).padStart(2, "0")}
+              </span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+
+        <CommandSeparator />
+
+        <CommandGroup heading={<GroupLabel>Tutorial Books · Read as PDFs</GroupLabel>}>
+          {books.map((book) => (
+            <CommandItem
+              key={book.id}
+              value={`book ${book.title} ${book.discipline} pdf read tutorial`}
+              onSelect={() =>
+                run(() => {
+                  goTo("#books");
+                  window.dispatchEvent(new CustomEvent("phys:open-book", { detail: book.id }));
+                })
+              }
+            >
+              <BookOpen className="size-4 text-muted-foreground" aria-hidden="true" />
+              <span className="flex-1">{book.title}</span>
+              <Kbd>PDF</Kbd>
+              <span aria-hidden="true" className="meta-num text-muted-foreground/70">
+                {book.index}
               </span>
             </CommandItem>
           ))}

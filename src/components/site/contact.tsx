@@ -113,7 +113,7 @@ export function Contact() {
     >
       <div className="shell">
         <SectionHeading
-          index="07"
+          index="08"
           headingId="contact-heading"
           eyebrow="Contact & Collaboration"
           title="Every Answer Opens Another Question."

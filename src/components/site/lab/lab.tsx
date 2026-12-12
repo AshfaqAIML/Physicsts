@@ -270,7 +270,7 @@ export function PhysicsLab({ math }: { math: Record<LabTab, ReactNode> }) {
     >
       <div className="shell">
         <SectionHeading
-          index="06"
+          index="07"
           headingId="lab-heading"
           eyebrow="Interactive Laboratory"
           title="Touch the Mathematics."

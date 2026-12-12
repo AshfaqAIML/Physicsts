@@ -193,7 +193,7 @@ export function Notebook({ essayBodies }: { essayBodies: Record<string, ReactNod
     >
       <div className="shell">
         <SectionHeading
-          index="05"
+          index="06"
           headingId="notes-heading"
           eyebrow="Scientific Notebook"
           title="Ideas in Progress."

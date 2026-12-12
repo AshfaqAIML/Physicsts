@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: "%s — The Physicist",
   },
   description:
-    "A personal portfolio of a physics enthusiast and scientific thinker: research interests, scientific projects, notes, and an interactive physics laboratory exploring spacetime, quantum mechanics, and the cosmos.",
+    "A personal portfolio of a physics enthusiast and scientific thinker: research interests, scientific projects, newly written tutorial books readable as PDFs, notes, and an interactive physics laboratory exploring spacetime, quantum mechanics, and the cosmos.",
   keywords: [
     "physics",
     "theoretical physics",
@@ -49,13 +49,15 @@ export const metadata: Metadata = {
     "cosmology",
     "mathematical physics",
     "scientific computing",
+    "physics tutorial books",
+    "physics tutorials",
     "portfolio",
   ],
   authors: [{ name: "The Physicist" }],
   openGraph: {
     title: "The Physicist — Exploring the Universe, One Fundamental Question at a Time",
     description:
-      "Research interests, scientific projects, notes, and an interactive physics laboratory — a digital universe exploring the fundamental laws of nature.",
+      "Research interests, scientific projects, newly written tutorial books readable as PDFs, notes, and an interactive physics laboratory — a digital universe exploring the fundamental laws of nature.",
     url: siteUrl,
     siteName: "The Physicist",
     locale: "en_US",

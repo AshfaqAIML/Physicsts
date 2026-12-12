@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------
+% SPACETIME FOR THE SKEPTICAL — a tutorial book by The Physicist
+% Body only: the cover is generated separately and merged as page 0.
+% ------------------------------------------------------------------
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  unicode=true
+]{hyperref}
+
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\setlength{\headheight}{14pt}
+
+\definecolor{accent}{HTML}{0d7887}
+\definecolor{paperink}{HTML}{14161d}
+\definecolor{inkmuted}{HTML}{5a6170}
+\definecolor{wash}{HTML}{f5f3ee}
+
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Spacetime for the Skeptical}
+\fancyhead[R]{\small The Physicist}
+\fancyfoot[C]{\small\textcolor{inkmuted}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{paperink}}
+  {\thesection}
+  {0.8em}
+  {}
+  [\vspace{2pt}{\color{accent}\titlerule[0.6pt]}\vspace{4pt}]
+\titleformat{\subsection}
+  {\large\bfseries\color{paperink}}
+  {\thesubsection}
+  {0.7em}
+  {}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+\newtcolorbox{keyidea}{
+  colback=wash, colframe=accent, boxrule=0.8pt, arc=1.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  title={\textbf{Key idea}}, fonttitle=\bfseries\small,
+  coltitle=white, colbacktitle=accent
+}
+\newtcolorbox{worked}{
+  colback=white, colframe=inkmuted, boxrule=0.6pt, arc=1.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable,
+  title={\textbf{Worked example}}, fonttitle=\bfseries\small,
+  coltitle=white, colbacktitle=paperink
+}
+\newtcolorbox{tryit}{
+  colback=white, colframe=accent, boxrule=0.6pt, arc=1.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable,
+  title={\textbf{Try it yourself}}, fonttitle=\bfseries\small,
+  coltitle=white, colbacktitle=accent
+}
+\newtcolorbox{careful}{
+  colback=wash, colframe=paperink, boxrule=0.6pt, arc=1.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable,
+  title={\textbf{A word of care}}, fonttitle=\bfseries\small,
+  coltitle=white, colbacktitle=paperink
+}
+
+\begin{document}
+
+\tableofcontents
+\newpage
+
+\section*{A Note Before You Begin}
+\addcontentsline{toc}{section}{A Note Before You Begin}
+
+Special relativity has the worst reputation in physics: it is
+rumored to be mystical, paradoxical, and accessible only to
+geniuses. All three rumors are false, and this book exists to
+disprove them in the plainest possible terms. The mathematics
+requires algebra and the Pythagorean theorem. The conceptual
+requirement is more unusual: a willingness to distrust your
+intuitions about time, which were built by creatures who never
+moved faster than a horse and who never compared clocks across
+continents.
+
+The book's promise is this. Every effect of special relativity
+that you have heard of --- moving clocks running slow, rulers
+shortening, $E=mc^2$ --- will be \emph{derived} in front of you
+from two postulates, using arguments you can check line by line.
+Nothing will be announced as mystery. Where the subject is
+counterintuitive, the text will say precisely \emph{which}
+intuition is wrong and what replaces it. Where popular treatments
+gloss over a real subtlety, the text will stop and point at it,
+because a book that hides its own difficulties is teaching you to
+distrust yourself, and that is the opposite of an education.
+
+One honest limitation is declared at the door. Special relativity
+is the physics of \emph{flat} spacetime: a world with no gravity.
+The general theory, where gravity is geometry, is a cathedral
+worth a second book, and it is deliberately not rushed here. What
+this book teaches is complete within its domain, and that domain
+--- particle physics, precision timing, everything that moves fast
+without curving spacetime much --- is enormous.
+
+\section{The Trouble with Light}
+
+\subsection{Two irreconcilable citizens of 1900}
+
+The year 1900 owned two magnificent theories that could not both
+be true. Newton's mechanics said motion was relative: no
+experiment inside a smoothly moving ship could reveal the ship's
+speed, because the laws of mechanics worked identically in all
+uniformly moving frames. Maxwell's electrodynamics said light
+travels at a speed $c \approx 3.0 \times 10^{8}\,\mathrm{m/s}$
+--- a speed that appeared in the equations \emph{without any
+mention of who was measuring it}.
+
+The collision is easy to state. If light travels at speed $c$
+relative to \emph{its medium}, as sound does relative to air,
+then Earth's motion through that medium should change the
+measured speed of light, front to back and side to side. The
+famous experiment of Michelson and Morley (1887) went looking
+for exactly this seasonal wind in the speed of light and found
+nothing: no wind, in any direction, at any time of year. The
+instrument was sensitive; the effect was absent. Something
+would have to give.
+
+\subsection{Einstein's two postulates}
+
+In 1905 Einstein cut the knot with two postulates, stated with
+disarming simplicity. First, the principle of relativity: the
+laws of physics take the same form in all uniformly moving
+(= inertial) frames; there is no experiment that reveals
+absolute uniform motion. Second, the constancy of the speed of
+light: every inertial observer measures light to move at the
+same speed $c$, regardless of the motion of the source.
+
+\begin{keyidea}
+The second postulate is not about light carrying a special magic.
+It is a statement about the structure of spacetime itself: there
+is a speed built into the geometry of space and time, and light
+simply happens to travel at it because it is massless. Everything
+else in this book is bookkeeping for a universe with that speed
+limit built into its geometry.
+\end{keyidea}
+
+The price of these postulates is exactly the intuition the
+introduction warned about: \emph{time} can no longer be universal.
+If a train passenger drops a ball, both passenger and platform
+observer agree it follows the laws of mechanics. But if both
+postulates hold, they cannot both agree about light's speed
+\emph{and} about the flow of time, with no contradiction. The
+relativity of time is not an optional ornament; it is the only
+exit from the trap. The next chapter opens it.
+
+\section{Moving Clocks Run Slow}
+
+\subsection{The light clock: a derivation with Pythagoras}
+
+The cleanest clock in the world is a pulse of light bouncing
+between two mirrors, one tick per round trip. Build one on a
+train car, with the mirrors separated by height $d$ perpendicular
+to the motion. Now watch it, from the platform, as the train
+moves past at speed $v$.
+
+For the passenger, the pulse travels straight up and down, tick
+length $2d$, tick time $\Delta\tau = 2d/c$. For the platform
+observer, the pulse travels diagonally: while it climbs, the top
+mirror has moved forward. The geometry is a right triangle ---
+vertical leg $d$, horizontal leg $v\,\Delta t / 2$, hypotenuse
+$c\,\Delta t/2$ --- and Pythagoras solves it:
+\begin{equation}
+  \left(c \frac{\Delta t}{2}\right)^{2}
+  \;=\; d^{2} + \left(v \frac{\Delta t}{2}\right)^{2}.
+\end{equation}
+Solving for the platform-measured tick time
+$\Delta t = 2d/\sqrt{c^2 - v^2}$ and comparing with the passenger's
+$\Delta\tau = 2d/c$ gives the central equation of the book:
+\begin{equation}
+  \Delta t \;=\; \frac{\Delta\tau}{\sqrt{1 - v^{2}/c^{2}}}
+  \;\equiv\; \gamma\, \Delta\tau,
+  \qquad
+  \gamma \;=\; \frac{1}{\sqrt{1 - v^{2}/c^{2}}}.
+  \label{eq:gamma}
+\end{equation}
+The factor $\gamma$ is called the Lorentz factor, and it is the
+whole of special relativity in one number: $1$ exactly when
+$v=0$, slightly above $1$ at everyday speeds, and rising toward
+infinity as $v$ approaches $c$.
+
+Read Eq.~\eqref{eq:gamma} as a statement about \emph{who} is
+measuring \emph{which} clock. The time between two events that
+occur \emph{at the same place} in some frame (the two ends of a
+tick, in the passenger's frame) is called the \textbf{proper
+time} $\Delta\tau$, and every observer agrees the train clock
+reads it directly: the passenger is present at both events. Every
+other frame measures a longer interval, by the factor $\gamma$.
+This asymmetry --- proper time is the shortest, all moving
+observers see your clock run slow --- is called \textbf{time
+dilation}, and it has been tested with real atomic clocks flown
+around the world, with the lifetimes of fast particles in
+accelerators, and with the ticking of every GPS satellite in orbit.
+
+\begin{worked}
+Muons are unstable particles produced when cosmic rays strike the
+upper atmosphere, roughly $10\,\mathrm{km}$ up. At rest their mean
+lifetime is $\tau = 2.2\,\mu\mathrm{s}$. Even moving at $v =
+0.995c$, without relativity they could travel only about
+$v\tau = 0.995 (3.0\times10^{8})(2.2\times10^{-6}) \approx
+660\,\mathrm{m}$ --- a few percent of the distance to sea level.
+Yet detectors at the surface record muons raining down
+continuously. How?
+
+\medskip
+\textbf{Solution.} From the ground frame, the muon is a moving
+clock: its lifetime is stretched by
+$\gamma = 1/\sqrt{1 - 0.995^{2}} \approx 10$, so it survives for
+about $22\,\mu\mathrm{s}$ and covers $\approx 6.6\,\mathrm{km}$.
+The full $10\,\mathrm{km}$ journey is completed by the still
+faster tail of the population, and the survivors are exactly the
+ones relativity allowed to live long enough. The experiment ---
+counting muons at a mountain summit and at its base --- has been
+performed in classrooms since the 1940s and remains among the
+cleanest verifications of time dilation.
+
+\smallskip
+\emph{Takeaway.} A particle's own clock is always the slowest
+clock in the room as others see it. Long-lived fast particles are
+not a lucky accident of energy; they are relativity doing exactly
+what Eq.~\eqref{eq:gamma} orders.
+\end{worked}
+
+\subsection{The twin paradox, resolved honestly}
+
+The famous puzzle: a twin travels out and back at high speed and
+returns younger than the stay-at-home twin. Yet each should see the
+other's clock run slow --- so which twin is really younger? The
+word ``paradox'' is earned but cheap; the resolution is that the
+situation is not symmetric, and the symmetry-break is physical and
+detectable. The traveling twin \emph{turns around}, and at the
+turnaround the traveler accelerates (changes frames), while the
+home twin does not. The proper time along the two world-lines
+between the same two events is therefore different, and
+straightforward to compute: the inertial (unaccelerated) path
+between two events always accumulates the \emph{most} proper time.
+The traveler is younger because the traveler genuinely took a
+shorter path through spacetime, not because anything mystical
+happened to either clock.
+
+\section{Space Contracts, Simultaneity Breaks}
+
+\subsection{Length contraction}
+
+Ask how long the moving train \emph{is}, and you must first
+decide what the question means: to measure a moving object, the
+positions of its front and back must be recorded \emph{at the same
+time}, by your clocks. Since the platform's simultaneity is
+already compromised (next subsection), the answer bends. The
+result of careful reasoning, or of symmetry with time dilation, is
+that a length $L_0$ measured in the object's rest frame is seen by
+an observer it passes at speed $v$ as
+\begin{equation}
+  L \;=\; \frac{L_0}{\gamma},
+\end{equation}
+shorter, by the same Lorentz factor, and \emph{only} along the
+direction of motion; the train's height is untouched. Contraction
+is not an optical illusion of perspective; it is what ``length''
+means when simultaneity is relative. The train is not squeezed
+in any frame where it is at rest --- it is squeezed only in frames
+relative to which it moves, which is to say, the squeezing is a
+fact about the measurement, structured by the geometry, not about
+the poor train.
+
+\subsection{Relativity of simultaneity: the heart of it all}
+
+Here is the subtlest and most important effect in the entire
+book, the one that quietly powers all the others. Consider a train
+moving right. Lightning strikes both ends --- left end and right
+end --- leaving marks on the train and scorch marks on the
+platform. The platform observer at the midpoint of the scorch
+marks receives flashes from both ends simultaneously and declares
+the strikes simultaneous. The passenger, sitting at the train's
+midpoint, is moving \emph{toward} the right-hand flash's light and
+\emph{away} from the left-hand one; since light from both strikes
+reaches her at speed $c$ regardless of the train's motion (the
+second postulate), she receives the right flash first and
+concludes the right strike happened first.
+
+\begin{keyidea}
+Simultaneity is not a property of the pair of events; it is a
+property of the observer's frame. Two events simultaneous in one
+frame are, in general, non-simultaneous in another, and no
+experiment can crown either judgment as the true one. The
+ordering is only guaranteed (frame-independently) when one event
+can causally influence the other --- that is, when they lie within
+each other's light cone.
+\end{keyidea}
+
+Once this is accepted, the paradoxes dissolve rather than
+accumulate. Time dilation, length contraction, and every
+``paradox'' of pole-in-barn type are all the same fact wearing
+costumes: different frames slice spacetime into different
+nows, and the slicing changes what totals each observer
+assignes to durations, lengths, and simultaneous sets.
+
+\begin{tryit}
+A pole-vaulter runs at $v = 0.6c$ carrying a $20\,\mathrm{m}$
+pole toward a $10\,\mathrm{m}$ barn, whose doors open and shut.
+At $\gamma = 1.25$, the barn frame sees the pole contracted to
+$16\,\mathrm{m}$ --- still too long! At what speed must the vaulter
+run so the barn frame sees the pole fit inside with both doors
+shut for an instant? \emph{Hint:} require
+$L_0/\gamma \le 10\,\mathrm{m}$ and solve for $v$.
+\end{tryit}
+
+\section{The Lorentz Transformation}
+
+\subsection{Coordinates change, the interval does not}
+
+The transformation that carries one frame's space and time
+coordinates to another's, while preserving both postulates, is
+the Lorentz transformation. For frames aligned on their axes,
+with frame $S'$ moving at $+v$ along $x$ relative to $S$:
+\begin{align}
+  x' &= \gamma\,(x - v t), \label{eq:lt1}\\
+  t' &= \gamma\,\left(t - \frac{v x}{c^{2}}\right). \label{eq:lt2}
+\end{align}
+The unprimed and primed descriptions disagree about positions and
+times separately, but a certain combination is invariant:
+\begin{equation}
+  c^{2} t^{2} - x^{2} \;=\; c^{2} t'^{2} - x'^{2},
+  \label{eq:interval}
+\end{equation}
+as direct substitution of Eqs.~\eqref{eq:lt1}--\eqref{eq:lt2}
+verifies in three lines. The quantity
+$s^{2} = c^{2}t^{2} - x^{2}$ is the \textbf{spacetime interval},
+and its invariance is the entire meaning of the theory. Space
+coordinates mix into time coordinates exactly as $x$ mixes into
+$y$ under a rotation in plane geometry; the Lorentz transformation
+\emph{is} a rotation in spacetime, one with the sign flip that
+makes $c^{2}t^{2}$ subtract rather than add.
+
+\begin{worked}
+Event A occurs at $x = 300\,\mathrm{m}$, $t = 1.0\,\mu\mathrm{s}$
+in frame $S$; event B at $x = 900\,\mathrm{m}$,
+$t = 2.0\,\mu\mathrm{s}$. Is there a frame in which A and B are
+simultaneous, and if so, what is its velocity relative to $S$?
+
+\medskip
+\textbf{Solution.} First check causal contact: the interval
+between the events is
+\begin{equation}
+  s^{2} = c^{2}\Delta t^{2} - \Delta x^{2}
+  = (3.0\times10^{8}\times 10^{-6})^{2} - 600^{2}
+  = 90000 - 360000 < 0 .
+\end{equation}
+The negative interval says the separation is \emph{spacelike} ---
+too far apart in space for light to connect them --- so different
+frames may indeed disagree about their time order, including
+ordering them simultaneously. Set
+$t'_{B} - t'_{A} = 0$ in Eq.~\eqref{eq:lt2}: the difference
+form $\Delta t' = \gamma(\Delta t - v\,\Delta x/c^{2})$ vanishes
+when $v = c^{2}\Delta t/\Delta x
+= (9.0\times10^{16}\times 10^{-6})/600 = 1.5\times10^{8}
+\,\mathrm{m/s} = 0.5c$. In that frame the two events are
+simultaneous, occurring
+$\sqrt{360000 - 90000} \approx 520\,\mathrm{m}$ apart.
+
+\smallskip
+\emph{Takeaway.} The sign of the interval is a fence: inside the
+light cone, order is absolute and causation is possible; outside
+it, order is a matter of perspective. No observer ever sees effect
+before cause.
+\end{worked}
+
+\subsection{Spacetime diagrams: seeing the geometry}
+
+Draw time upward and space rightward on one page, with $ct$ as the
+vertical axis, and every particle's history becomes a
+\textbf{world-line}, a curve through the diagram. Light rays,
+moving at $c$, travel along lines at $45^\circ$. The light cone of
+an event --- its past and future light cones --- divides the
+diagram into the absolute future (inside, above), the absolute past
+(inside, below), and the elsewhere (outside), which no signal can
+connect. Different inertial observers draw different $x'$ and
+$ct'$ axes, tilted symmetrically about the light lines, but the
+light lines themselves are identical for all of them: the $45^\circ
+$ cone is the invariant skeleton of the universe. On such a
+diagram, the twin paradox becomes visibly a statement about
+\emph{path lengths}: straight (inertial) world-lines between two
+events are longest in proper time, and every kinked path is
+shorter, a geometry opposite to Euclid's but perfectly
+consistent.
+
+\section{The Most Famous Equation}
+
+\subsection{$E = mc^{2}$, derived on the back of an envelope}
+
+The cleanest derivation runs through momentum. If the second
+postulate holds, the classical formula $p = mv$ cannot survive at
+high speed (it would let a small push accelerate a body past $c$),
+and the replacement that respects the postulates is
+\begin{equation}
+  \mathbf{p} = \gamma m \mathbf{v}, \qquad
+  E = \gamma m c^{2},
+  \label{eq:energymom}
+\end{equation}
+where $E$ is the total energy. At rest ($v = 0$, $\gamma = 1$),
+the body still owns the energy
+\begin{equation}
+  E_{0} \;=\; m c^{2},
+\end{equation}
+and the kinetic energy of motion is the difference
+$K = (\gamma - 1) m c^{2}$. At everyday speeds
+$\gamma - 1 \approx \tfrac12 v^{2}/c^{2}$, so
+$K \approx \tfrac12 m v^{2}$: Newtonian kinetic energy reappears
+as the slow-speed limit of the relativistic formula, exactly as it
+must. The two energies in Eq.~\eqref{eq:energymom} satisfy, for
+any single particle, the invariant relation
+$E^{2} = (pc)^{2} + (mc^{2})^{2}$; for light, $m=0$ and the whole
+energy is momentum, $E = pc$.
+
+\begin{careful}
+What $E = mc^{2}$ does \emph{not} say. Mass does not ``convert
+into energy'' like a currency exchange; mass is already a form of
+energy --- the energy a body has merely by existing, at rest, and
+energy always has inertia (it resists acceleration with the
+reluctance $E/c^{2}$). Nuclear reactions do not unlock a magic
+reserve unavailable to chemistry; they simply rearrange nuclei
+whose binding energies involve percent-level mass differences,
+whereas chemical rearrangements involve billionth-level ones. The
+statement's real content is a unification: the ledger that tracks
+heat, motion, and light is the same ledger that tracks mass, and
+it balances in every reaction ever measured.
+\end{careful}
+
+\begin{worked}
+The Sun radiates $3.8 \times 10^{26}\,\mathrm{W}$. How much mass
+does it convert to radiation each second, and how does this
+compare with what a tonne of TNT-style chemistry could ever hope
+to release?
+
+\medskip
+\textbf{Solution.} Mass flow is power divided by $c^{2}$:
+\begin{equation}
+  \frac{dM}{dt} = \frac{3.8\times10^{26}}{(3.0\times10^{8})^{2}}
+  \approx 4.2\times10^{9}\ \mathrm{kg/s}
+  \;\approx\; 4\ \mathrm{million\ tonnes\ per\ second}.
+\end{equation}
+A tonne of TNT releases about $4.2\times10^{9}$~J; if it could
+all come from mass, that would be
+$4.2\times10^{9}/c^{2} \approx 4.7\times10^{-8}$~kg of matter.
+So the Sun's per-second radiation equals roughly
+$10^{14}$ tonnes of TNT in chemical terms --- not because fission
+is magic, but because chemistry rearranges electron bonds
+(billionth-level mass fractions) while fusion rearranges nuclei
+(percent-level mass fractions). The Sun can afford four million
+tonnes per second for another ten billion years; its mass is
+large, and $c^{2}$ is a very generous exchange rate.
+\end{worked}
+
+\section{What Relativity Does Not Say}
+
+A responsible tutorial ends by vaccinating against the folklore.
+First: relativity does not say ``everything is relative.'' The
+whole point of the theory is to find what is \emph{not} relative
+--- the interval of Eq.~\eqref{eq:interval}, the speed of light,
+the ordering of causally connected events, the rest mass. Second:
+the speed limit applies to matter, energy, and information.
+Shadows and phase fronts can ``move'' faster than $c$, and the
+expansion of space can separate distant galaxies superluminally,
+but neither carries a message from here to there, and neither
+violates the postulate. Third: nothing with mass can be
+\emph{accelerated} to $c$, because $\gamma \to \infty$ means the
+energy cost diverges; the limit is a wall that steepens as you
+approach it, not a line you cross.
+
+The practical epilogue is GPS. Satellite clocks tick faster in
+orbit than ground clocks by the special-relativistic dilation of
+their orbital speeds, and slower by the general-relativistic
+weakening of gravity at altitude; the two effects compete, the
+net offset is tens of microseconds per day, and position errors
+would accumulate at kilometers per day if the constellation did
+not correct for both. Relativity is not a museum piece; it is
+in your pocket, doing arithmetic for you.
+
+\appendix
+\section{Hints and Solutions}
+
+\begin{enumerate}[label=\textbf{A.\arabic*}, leftmargin=*]
+
+\item \textbf{The pole and the barn.} Require
+$L_0/\gamma \le L_{\mathrm{barn}}$:
+$20/\gamma \le 10$ gives $\gamma \ge 2$, hence
+$1 - v^{2}/c^{2} \le 1/4$ and
+$v \ge \sqrt{3/4}\,c \approx 0.87c$. The vaulter must run at
+least $87\%$ of light speed. In the vaulter's frame, the barn is
+contracted instead, and the door-shutting game becomes a lesson
+in simultaneity's relativity: the barn doors' simultaneous
+closure in the barn frame is a non-simultaneous pair in the
+vaulter's, which is how both framings stay honest.
+
+\item \textbf{A slow-speed check.} Expand
+$\gamma \approx 1 + \tfrac12 v^{2}/c^{2}$ for
+$v \ll c$. Show that the relativistic kinetic energy
+$K = (\gamma-1)mc^{2}$ reduces to
+$\tfrac12 m v^{2}$ plus corrections of relative size
+$(3/8)(v/c)^{4}$. At highway speed
+$v = 30\,\mathrm{m/s}$, that correction is about
+$10^{-21}$ of the kinetic energy: Newton remains safely in
+charge at traffic speeds, and relativistic corrections only
+appear in the twelfth significant figure --- which is why
+ nineteenth-century physicists never noticed.
+
+\end{enumerate}
+
+\vspace{6pt}
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[4pt]
+\small\itshape The Physicist \textperiodcentered\ Tutorial Books
+\textperiodcentered\ Volume~II\\
+\small Typeset for reading, not for cramming.
+\end{center}
+
+\end{document}

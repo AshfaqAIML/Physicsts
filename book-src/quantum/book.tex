@@ -1,0 +1,566 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------
+% A FIRST LOOK AT QUANTUM WEIRDNESS — a tutorial book by The Physicist
+% Body only: the cover is generated separately and merged as page 0.
+% ------------------------------------------------------------------
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  unicode=true
+]{hyperref}
+
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\setlength{\headheight}{14pt}
+
+\definecolor{accent}{HTML}{0d7887}
+\definecolor{paperink}{HTML}{14161d}
+\definecolor{inkmuted}{HTML}{5a6170}
+\definecolor{wash}{HTML}{f5f3ee}
+
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A First Look at Quantum Weirdness}
+\fancyhead[R]{\small The Physicist}
+\fancyfoot[C]{\small\textcolor{inkmuted}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{paperink}}
+  {\thesection}
+  {0.8em}
+  {}
+  [\vspace{2pt}{\color{accent}\titlerule[0.6pt]}\vspace{4pt}]
+\titleformat{\subsection}
+  {\large\bfseries\color{paperink}}
+  {\thesubsection}
+  {0.7em}
+  {}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+\newtcolorbox{keyidea}{
+  colback=wash, colframe=accent, boxrule=0.8pt, arc=1.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  title={\textbf{Key idea}}, fonttitle=\bfseries\small,
+  coltitle=white, colbacktitle=accent
+}
+\newtcolorbox{worked}{
+  colback=white, colframe=inkmuted, boxrule=0.6pt, arc=1.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable,
+  title={\textbf{Worked example}}, fonttitle=\bfseries\small,
+  coltitle=white, colbacktitle=paperink
+}
+\newtcolorbox{tryit}{
+  colback=white, colframe=accent, boxrule=0.6pt, arc=1.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable,
+  title={\textbf{Try it yourself}}, fonttitle=\bfseries\small,
+  coltitle=white, colbacktitle=accent
+}
+\newtcolorbox{careful}{
+  colback=wash, colframe=paperink, boxrule=0.6pt, arc=1.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, breakable,
+  title={\textbf{A word of care}}, fonttitle=\bfseries\small,
+  coltitle=white, colbacktitle=paperink
+}
+
+\begin{document}
+
+\tableofcontents
+\newpage
+
+\section*{A Note Before You Begin}
+\addcontentsline{toc}{section}{A Note Before You Begin}
+
+Quantum mechanics is the subject everyone has opinions about and
+almost no one has studied. This book is an attempt to move you
+from the first group to the second, as far as one small tutorial
+can. It teaches wave mechanics --- the Schr\"odinger-equation
+picture --- which is one of several equivalent formulations, and
+the one that demands the least new machinery. The mathematics
+requires derivatives, and the willingness to accept one complex
+number in a supporting role; the exponential $e^{ikx}$ is used,
+and explained, but no complex analysis is needed. What is really
+required is a tolerance for a new kind of humility: in this
+subject, the theory tells you less than you ask of it, and that
+refusal is not a gap in the theory but a discovery about the
+world.
+
+The book's policy on interpretation is stated once, plainly, at
+the start, and enforced throughout. Everything in these pages ---
+wave functions, the Born rule, the Schr\"odinger equation,
+tunneling, the uncertainty principle --- belongs to the
+\emph{consensus core}: predicted by the theory, confirmed by
+experiment to spectacular precision, and agreed on by every
+physicist regardless of interpretive camp. What the book will
+\emph{not} do is smuggle in a story about what ``really'' happens
+during measurement. Where that temptation arises, the text will
+stop, mark the border of the known, and move on. The portfolio
+site this book accompanies calls this honesty principle out in
+its research pages; here it is practiced in the margins.
+
+\section{Where Classical Physics Cracks}
+
+\subsection{Three failures, one decade}
+
+Between 1900 and 1905, three long-standing puzzles broke open,
+and the wreckage of classical physics became visible to everyone.
+First, \textbf{blackbody radiation}: hot objects glow, and
+classical statistical mechanics predicted that the energy
+radiated at high frequencies should grow without bound --- the
+famous ``ultraviolet catastrophe.'' In December 1900, Max Planck
+proposed the desperate fix that energy at frequency $\nu$ is
+exchanged only in packets of size
+\begin{equation}
+  E = h\nu,
+  \label{eq:planck}
+\end{equation}
+with $h$ a new constant of nature, now $6.626\times10^{-34}
+\,\mathrm{J\,s}$. The formula that resulted fit the data; the
+postulate behind it had no classical meaning, and Planck spent
+years trying to talk himself out of it.
+
+Second, the \textbf{photoelectric effect}: light shining on a
+metal surface ejects electrons, but the electrons' \emph{energy}
+depends on the light's \emph{frequency}, not its intensity ---
+and below a cutoff frequency nothing is ejected at all, however
+fierce the beam. Classical waves cannot explain this, because a
+wave's energy is spread out and should accumulate given any
+intensity and time. Einstein in 1905 made the sharper reading of
+Planck's quanta: light itself comes in packets of energy
+$h\nu$ (Eq.~\eqref{eq:planck}), each absorbed whole by one
+electron, whose escape energy is the packet's energy minus a
+material-dependent escape cost. The cutoff is simply the
+frequency at which the packet can no longer pay the bill. This is
+the work for which Einstein's Nobel Prize was awarded.
+
+Third, \textbf{line spectra}: atoms emit and absorb light only at
+sharply defined frequencies, a barcode unique to each element.
+Classical orbits offer no reason why an atom would own a discrete
+set of allowed energies rather than a continuum. This barcode,
+mysterious in 1905, is the seed of the entire theory that
+follows, and its explanation --- the confinement of a wave ---
+appears in Section~3 of this book, derived from scratch.
+
+\subsection{The double-slit experiment with single particles}
+
+The deepest of all the cracks is the double-slit experiment,
+performed with \emph{individual} electrons. Send particles one at
+a time toward a barrier with two narrow slits and record arrival
+positions on a screen behind. Each arrival is a single dot ---
+an entire, indivisible electron detected at one place. But the
+accumulation of thousands of dots builds not two bands (one
+behind each slit, as classical particles would produce) but an
+\textbf{interference pattern}: stripes of frequent and rare
+arrival, exactly the alternating fringes that water waves
+produce when two crests and troughs interleave. Experiments of
+exactly this character --- one electron in the apparatus at a
+time, dots accumulating into fringes --- have been performed and
+published since the 1960s, and they are the single most honest
+sentence anyone can say about quantum mechanics:
+
+\begin{keyidea}
+Each quantum particle arrives as one whole dot at one place, yet
+the \emph{statistical pattern} of many arrivals shows wave-like
+interference, as if each particle, unobserved, explored both
+slits and interfered with itself. Position is particle-like per
+event; the \emph{propensity} for position is wave-like. Both
+faces belong to the same object, and the theory that captures
+this double face is the wave function.
+\end{keyidea}
+
+\section{The Wave Function and Its Meaning}
+
+\subsection{The Born rule: probability, not substance}
+
+Quantum mechanics assigns to every particle a \textbf{wave
+function}, $\psi(x,t)$ --- a complex-valued function of position
+and time whose complete information content is the particle's
+\emph{quantum state}. The meaning of $\psi$ is the theory's most
+famous dictum, stated by Max Born in 1926:
+\begin{equation}
+  |\psi(x,t)|^{2} \;=\; \text{probability density of finding the
+  particle at } x \text{ at time } t.
+\end{equation}
+To ask ``where is the particle?'' the theory answers with a
+distribution, not a coordinate. Repeated identical preparations
+produce different detection positions, with relative frequencies
+settling to $|\psi|^{2}$; any single detection is one sample
+from the distribution. A properly normalized wave function
+satisfies
+\begin{equation}
+  \int_{-\infty}^{\infty} |\psi(x,t)|^{2}\, dx = 1,
+\end{equation}
+the statement that the particle must be found \emph{somewhere}.
+Every solution in this book is normalized, and every probability
+computed from one is an area under this curve.
+
+Two remarks prevent the standard misreadings. The wave function
+is not a physical wave \emph{of} anything in space ---
+for a single particle, $\psi$ is a wave of \emph{potentiality},
+complex-valued and invisible; only its modulus squared touches
+the laboratory. And $\psi$ carries more information than
+$|\psi|^{2}$: the phase matters, and interference --- the
+double-slit fringes --- is the arithmetic of phases adding and
+canceling. Squaring throws away the phase per detection, but the
+phase does its work before the square is taken.
+
+\subsection{Superposition: the algebra of possibilities}
+
+The second postulate of the theory is linear: if $\psi_1$ and
+$\psi_2$ are possible states, then
+\begin{equation}
+  \psi \;=\; c_1 \psi_1 + c_2 \psi_2
+\end{equation}
+is also a possible state, for any complex coefficients. This is
+\textbf{superposition}, and it is the engine of interference.
+Open both slits and the electron's state is a superposition of
+``through slit 1'' and ``through slit 2'';
+$|\psi|^{2}$ then contains the cross terms --- the
+$\psi_1^{*}\psi_2$ interference that pure probabilities never
+produce. Close one slit and you forbid the superposition, the
+cross terms vanish, and the fringes die. The Born rule plus
+superposition is the double-slit experiment, written in algebra.
+
+\section{The Schr\"odinger Equation and the Particle in a Box}
+
+\subsection{The equation, motivated not derived}
+
+Newtonian mechanics has its laws of motion; quantum mechanics has
+one, the time-dependent Schr\"odinger equation, here in its
+one-dimensional form:
+\begin{equation}
+  -\frac{\hbar^{2}}{2m} \frac{\partial^{2} \psi}{\partial x^{2}}
+  + V(x)\, \psi \;=\; i\hbar \frac{\partial \psi}{\partial t},
+  \qquad \hbar = \frac{h}{2\pi}.
+  \label{eq:schrodinger}
+\end{equation}
+The equation cannot be derived from classical physics; it is the
+new law of motion, and its justification is the same as Newton's:
+it works. Its anatomy, however, is readable. The term $V(x)$
+carries the environment --- the physics of wells, walls, and
+springs. The left side is an \emph{energy} expression acting on
+$\psi$: the bracket has the dimensions of energy, and its first
+term is the kinetic-energy shape of a wave (second derivative
+times a mass-and-$\hbar$ constant), the second the potential
+energy. The right side says that $E$ acting on $\psi$ equals the
+\emph{rate of change} of $\psi$, via $i\hbar$: the quantum
+analogue of ``energy generates the evolution of the state.''
+
+When the environment is static, the equation separates into a
+spatial part with a definite energy $E$,
+\begin{equation}
+  -\frac{\hbar^{2}}{2m} \frac{d^{2}\psi}{dx^{2}} + V\,\psi
+  = E\,\psi,
+  \label{eq:tise}
+\end{equation}
+the \textbf{time-independent Schr\"odinger equation} --- an
+eigenvalue problem: find the functions that the energy operator
+maps onto multiples of themselves, together with the allowed
+energies $E$. For every confined system, the allowed set is
+\emph{discrete}, and quantization stops being a postulate and
+becomes a theorem of waves.
+
+\subsection{The infinite square well: quantization derived}
+
+Consider a particle of mass $m$ trapped in a rigid box of length
+$L$: $V = 0$ inside $0 < x < L$, $V = \infty$ outside, so
+$\psi$ must vanish at and beyond the walls. Inside,
+Eq.~\eqref{eq:tise} reads $\psi'' = -(2mE/\hbar^{2})\psi$, whose
+oscillatory solutions are sines and cosines. The wall conditions
+$\psi(0) = 0$ kill the cosine; $\psi(L) = 0$ forces
+\begin{equation}
+  \sin\!\left(\frac{\sqrt{2mE}\,L}{\hbar}\right) = 0
+  \;\;\Rightarrow\;\;
+  \frac{\sqrt{2mE}\,L}{\hbar} = n\pi,
+  \quad n = 1, 2, 3, \dots
+\end{equation}
+and the energy is thereby restricted to
+\begin{equation}
+  E_n \;=\; \frac{n^{2}\pi^{2}\hbar^{2}}{2 m L^{2}},
+  \qquad
+  \psi_n(x) = \sqrt{\frac{2}{L}}\,
+  \sin\!\left(\frac{n \pi x}{L}\right).
+  \label{eq:well}
+\end{equation}
+Quantization, previously an insult to classical intuition, has
+been derived with two boundary conditions and a sine. The physics
+of the result repays study. Energies grow as $n^{2}$: the rungs
+of the ladder spread apart as you climb. A narrower box (smaller
+$L$) raises every rung --- \emph{confinement costs energy},
+because a tighter box forces steeper curvature in $\psi$, and
+curvature is what kinetic energy measures in this theory. This
+single fact is the origin of the line spectra of atoms (electrons
+confined by the nucleus), the pressure that keeps white dwarfs
+and neutron stars from collapsing, and the size of every atom
+that exists.
+
+\begin{worked}
+An electron ($m = 9.11\times10^{-31}\,\mathrm{kg}$) is confined
+to an atom-sized box with $L = 0.50\,\mathrm{nm}$. Find the
+ground-state energy in electronvolts.
+
+\medskip
+\textbf{Solution.} With $n = 1$ in Eq.~\eqref{eq:well} and
+$\hbar = 1.055\times10^{-34}\,\mathrm{J\,s}$:
+\begin{align}
+  E_1 &= \frac{\pi^{2} \hbar^{2}}{2 m L^{2}}
+   = \frac{\pi^{2} (1.055\times10^{-34})^{2}}
+          {2 (9.11\times10^{-31}) (5.0\times10^{-10})^{2}}
+   \approx 2.4\times10^{-19}\ \mathrm{J} \\[2pt]
+   &\approx 1.5\ \mathrm{eV}.
+\end{align}
+The number is the right order of magnitude for atomic physics
+--- visible-light energies are of this size, which is the deep
+reason atoms trade in visible photons. Enlarge the box to a
+laboratory-scale centimeter and the same formula gives
+$E_1 \sim 10^{-17}\,\mathrm{eV}$: unmeasurably fine, effectively
+continuous --- and quantum mechanics recedes into the classical
+world without ever switching itself off.
+\end{worked}
+
+\subsection{The correspondence principle: the bridge back}
+
+As $n$ grows, the quantum well becomes classical. The probability
+density for level $n$ is
+$|\psi_n|^{2} = (2/L)\sin^{2}(n\pi x/L)$ --- fringe after fringe
+squeezed into the box; averaged over any coarse window, the
+density approaches the flat $1/L$ that a classical particle
+bouncing uniformly in the box would present. Bohr elevated this
+to the \textbf{correspondence principle}: in the limit of large
+quantum numbers, quantum predictions must reproduce classical
+ones. Every quantum formula in this book carries a classical
+shadow at large $n$ or coarse resolution, and the theory has no
+magic transition --- only a graceful one. This is worth marking:
+quantum mechanics does not apply to the world of the very small
+and abandon you elsewhere; it applies everywhere and simply
+\emph{looks} Newtonian when its fringes are too fine to resolve.
+
+\section{Tunneling: Walking Through Walls}
+
+\subsection{The finite barrier}
+
+Now let the box's wall be finite: a barrier of height $V_0$ and
+width $a$, with energy $E < V_0$ --- classically forbidden
+territory, where a particle with less energy than the wall
+simply reflects. The Schr\"odinger equation inside the barrier
+reads $\psi'' = (2m(V_0 - E)/\hbar^{2})\psi$ --- positive now,
+no longer oscillatory --- so the solution is a decaying
+exponential, not a wave:
+\begin{equation}
+  \psi(x) \;\propto\; e^{-\kappa x},
+  \qquad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}.
+\end{equation}
+The wave function does not drop to zero at the wall; it leaks
+\emph{through} it, arriving at the far side at a fraction of its
+original amplitude. The transmitted intensity for a broad barrier
+carries the factor
+\begin{equation}
+  T \;\approx\; e^{-2\kappa a}
+  \;=\; \exp\!\left[-\frac{2a}{\hbar}
+  \sqrt{2m(V_0 - E)}\,\right],
+  \label{eq:tunnel}
+\end{equation}
+and there is a probability of finding the particle beyond the
+barrier. This is \textbf{quantum tunneling}: not a leap over the
+wall, but a finite amplitude surviving \emph{through} the
+classically forbidden region. The exponential is brutally
+sensitive to every factor --- double the width and the
+probability squares; a few times the mass and it collapses ---
+and that sensitivity, which makes tunneling look miraculous at
+human scales, is exactly what makes it a controllable
+instrument at nanometer scales.
+
+\begin{worked}
+Alpha decay happens because an alpha particle trapped in a
+nuclear well tunnels through the Coulomb barrier. Estimate the
+sensitivity: for a barrier of width $a = 3\,\mathrm{fm}$ and
+typical nuclear parameters, halving the barrier width to
+$1.5\,\mathrm{fm}$ (roughly the difference between uranium-like
+and thorium-like nuclei) changes the decay rate by what factor?
+
+\medskip
+\textbf{Solution.} The exponent in Eq.~\eqref{eq:tunnel} doubles
+when $a$ halves. Take a representative
+$2\kappa \approx 2\,\mathrm{fm}^{-1}$ (from barrier heights of a
+few MeV and $\alpha$-particle masses): halving $a$ multiplies the
+transmission by $e^{-2\kappa \Delta a} \approx e^{-3} \sim
+1/20$ at best --- but measured lifetimes span \emph{thirty
+orders of magnitude} across known nuclei, so the full machinery
+(Gamow's theory, integrating the barrier profile rather than one
+slab) is needed for real nuclei. The point survives the
+simplification: decay lifetimes are exponentially sensitive to
+nuclear radii and barrier shapes, which is why neighboring nuclei
+with nearly identical compositions can differ in half-life by
+factors of millions. Radioactive dating, with its clockwork
+precision on those very lifetimes, is therefore tunneling
+arithmetic wearing a geologist's coat.
+
+\smallskip
+\emph{Takeaway.} Exponential sensitivity is not a nuisance in
+this subject; it is the subject. It is why tunneling is rare in
+daily life (walk through a wall? raise $e^{-\kappa a}$ to human
+dimensions) and routine at the nanoscale.
+\end{worked}
+
+\subsection{Tunneling as technology}
+
+Tunneling left the quantum chalkboard long ago. The scanning
+tunneling microscope (Binnig and Rohrer, 1981, Nobel Prize 1986)
+reads surface topography by holding a sharp tip a nanometer from
+a sample and measuring the tunneling current across the gap ---
+a current that changes by an order of magnitude when the gap
+changes by a single atomic diameter, which is why the instrument
+resolves individual atoms. Josephson junctions and tunnel diodes
+run on the same physics in electronics; and in every star,
+tunneling lets protons in the solar core --- individually far too
+cool to overcome their electrical repulsion --- fuse at rates
+that make sunshine: the Sun shines by the cold, permitted leak
+through a wall it classically cannot climb.
+
+\begin{tryit}
+Using Eq.~\eqref{eq:tunnel}, by what factor does the tunneling
+transmission change if the barrier \emph{width} doubles, keeping
+$\kappa = 1.0\,\mathrm{nm}^{-1}$ and $a = 1.0\,\mathrm{nm}$?
+Then repeat for an \emph{electron mass} doubled (imagine a
+heavier particle): by what factor does the transmission change
+for the original geometry? \emph{Hint:} $T$ depends on
+$e^{-2\kappa a}$, and $\kappa \propto \sqrt{m}$.
+\end{tryit}
+
+\section{Measurement and the Limits of Knowledge}
+
+\subsection{The uncertainty principle, honestly}
+
+The famous inequality, in its position--momentum form:
+\begin{equation}
+  \Delta x\, \Delta p \;\ge\; \frac{\hbar}{2}.
+  \label{eq:heisenberg}
+\end{equation}
+Here $\Delta x$ and $\Delta p$ are the standard deviations of
+position and momentum in a given quantum state --- the spread of
+its probability distributions, measurable from repeated
+preparations of the same state. The inequality is a property of
+\emph{waves}, not of clumsy instruments. A state sharply
+localized in position is a narrow wave packet, and a narrow
+packet requires many wavelengths to build, hence many momenta:
+locality and wavelength-purity trade off, as Fourier analysis
+insists. Quantum mechanics merely quantifies the trade, with
+$\hbar$ as the exchange rate.
+
+\begin{careful}
+The popular story --- that measuring position ``disturbs'' the
+particle and spoils its momentum --- is the old ``Heisenberg
+microscope'' argument, and it is misleading as an account of
+Eq.~\eqref{eq:heisenberg}. The uncertainty is present
+\emph{before} any measurement: it is a feature of the state's
+spread, an inequality about what a wave function can even be.
+The disturbance story describes one way the inequality manifests
+in an experiment, not its cause. The distinction matters, because
+a limit that lives in the state can be verified even in
+beautifully gentle experiments, and it has been.
+\end{careful}
+
+\subsection{The measurement problem: where the honest border runs}
+
+The consensus core of measurement theory can be said in one
+paragraph. Between preparations and detections, quantum systems
+evolve by the Schr\"odinger equation, deterministically, through
+superpositions. At detection, outcomes arrive one at a time, in
+definite configurations, with relative frequencies given by the
+Born rule. What connects a superposition evolving smoothly to a
+single definite outcome has a name --- the \emph{measurement
+problem} --- and that is genuinely all that can be said without
+leaving established physics. Decoherence --- the rapid
+entanglement of a system with its environment that makes
+superpositions of macroscopic objects unobservable in practice ---
+is well understood and experimentally confirmed, and it explains
+much of the classical appearance of the world. But decoherence
+does not by itself select which outcome occurs, and the further
+steps proposed to complete the story --- from collapse-type
+dynamics to many-worlds to pilot-wave and beyond --- are
+interpretations, each empirically undistinguished as of today.
+This book keeps to the physics and leaves the metaphysics
+labeled as such, which is the only intellectually honest posture
+available.
+
+The theory nonetheless runs like a train on the tracks this much
+knowledge lays. Lasers, transistors, MRI machines, atomic clocks,
+tunneling devices, and the entire semiconductor industry are
+engineering on the consensus core: superposition, Born-rule
+probabilities, and the Schr\"odinger equation. Whatever the final
+chapter of the measurement story turns out to be, it will have to
+keep these tracks working, and every candidate theory's first
+burden is to reproduce this book's contents exactly.
+
+\section{A Reading Map for the Curious}
+
+For the reader who wants more, three honest doors. Griffiths'
+\emph{Introduction to Quantum Mechanics} is the gentle full
+course, with the mathematics this book previewed, done properly.
+Feynman's \emph{Lectures}, Volume~3, is the conceptual
+companion without rival: no one has ever made the double slit
+teach more in fewer pages. Semonish and Zwiebach's MIT notes and
+Sakurai's \emph{Modern Quantum Mechanics} wait beyond those,
+formal and complete, for the reader who has decided to make the
+subject a profession. The order matters less than the honesty
+about where you are: this book ends at the border of the
+consensus core, and every one of those books continues from
+exactly this border, in greater depth and with greater demands,
+as it should be.
+
+\appendix
+\section{Hints and Solutions}
+
+\begin{enumerate}[label=\textbf{A.\arabic*}, leftmargin=*]
+
+\item \textbf{Barrier doubling.} Original:
+$T_0 = e^{-2(1.0)(1.0)} = e^{-2} \approx 0.135$. Doubled width
+$2a$: $T = e^{-2(1.0)(2.0)} = e^{-4} \approx 0.018$, a factor
+$e^{-2} \approx 1/7.4$ smaller --- the transmission squares.
+Doubling the mass (hence $\kappa \to \sqrt{2}\,\mathrm{nm}^{-1}
+\approx 1.41$): $T = e^{-2(1.41)(1.0)} = e^{-2.83} \approx
+0.059$, a factor $\approx 1/2.3$ smaller. Width kills
+transmission far faster than mass does; this asymmetry is why
+electron tunneling is everyday physics and proton tunneling is
+specialist chemistry.
+
+\item \textbf{Well-posedness check.} Show that the
+wave functions of Eq.~\eqref{eq:well} are correctly normalized:
+$\int_0^L (2/L)\sin^{2}(n\pi x/L)\,dx = (2/L)(L/2) = 1$ for
+every $n$. The $n$-independence of the answer is worth pausing
+on: every eigenstate carries the same total probability (one
+whole particle), no matter how many fringes its density splits
+into.
+
+\end{enumerate}
+
+\vspace{6pt}
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[4pt]
+\small\itshape The Physicist \textperiodcentered\ Tutorial Books
+\textperiodcentered\ Volume~III\\
+\small Typeset for reading, not for cramming.
+\end{center}
+
+\end{document}

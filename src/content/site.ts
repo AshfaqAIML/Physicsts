@@ -30,6 +30,7 @@ export const navItems: NavItem[] = [
   { label: "Research", href: "#research" },
   { label: "Projects", href: "#projects" },
   { label: "Publications", href: "#publications" },
+  { label: "Books", href: "#books" },
   { label: "Notes", href: "#notes" },
   { label: "Lab", href: "#lab" },
   { label: "Contact", href: "#contact" },

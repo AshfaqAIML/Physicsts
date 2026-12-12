@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { AscendButton } from "@/components/site/ascend-button";
+import { Books } from "@/components/site/books";
 import { CommandPalette } from "@/components/site/command-palette";
 import { ConstellationNav } from "@/components/site/constellation-nav";
 import { DeepField } from "@/components/site/deep-field";
@@ -104,7 +105,7 @@ const websiteJsonLd = {
   "@type": "WebSite",
   name: "The Physicist",
   description:
-    "A personal portfolio of a physics enthusiast and scientific thinker: research interests, scientific projects, notes, and an interactive physics laboratory exploring spacetime, quantum mechanics, and the cosmos.",
+    "A personal portfolio of a physics enthusiast and scientific thinker: research interests, scientific projects, newly written tutorial books readable as PDFs, notes, and an interactive physics laboratory exploring spacetime, quantum mechanics, and the cosmos.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
   inLanguage: "en",
 };
@@ -150,6 +151,7 @@ export default function Home() {
         <ResearchInterests equations={researchEquations} plates={researchPlates} />
         <Projects equations={projectEquations} plates={projectPlates} />
         <Publications />
+        <Books />
         <Notebook essayBodies={essayBodies} />
         <PhysicsLab math={labMath} />
         <Contact />
