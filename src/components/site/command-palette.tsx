@@ -267,7 +267,7 @@ export function CommandPalette() {
 
         <CommandSeparator />
 
-        <CommandGroup heading={<GroupLabel>Tutorial Books · Read as PDFs</GroupLabel>}>
+        <CommandGroup heading={<GroupLabel>Tutorial Books · Read as Tutorial or PDF</GroupLabel>}>
           {books.map((book) => (
             <CommandItem
               key={book.id}
@@ -281,7 +281,7 @@ export function CommandPalette() {
             >
               <BookOpen className="size-4 text-muted-foreground" aria-hidden="true" />
               <span className="flex-1">{book.title}</span>
-              <Kbd>PDF</Kbd>
+              <Kbd>read</Kbd>
               <span aria-hidden="true" className="meta-num text-muted-foreground/70">
                 {book.index}
               </span>

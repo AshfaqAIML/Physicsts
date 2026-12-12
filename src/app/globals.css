@@ -737,6 +737,153 @@
 }
 
 /* ----------------------------------------------------------------------
+   BOOK PROSE — the tutorial reader's typeset chapters. The chapter
+   HTML is rendered on the server (KaTeX already typeset); these rules
+   give the injected markup the reading room's typographic voice.
+   ---------------------------------------------------------------------- */
+.book-prose {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: color-mix(in oklab, var(--muted-foreground) 92%, var(--foreground));
+}
+.book-prose > div > p,
+.book-prose p {
+  margin: 1.1rem 0;
+}
+.book-prose > div > p:first-child {
+  margin-top: 0;
+}
+.book-prose .book-h2,
+.book-prose h2 {
+  margin: 2.4rem 0 0.6rem;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.book-prose h3 {
+  margin: 2rem 0 0.5rem;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--foreground);
+}
+.book-prose h4 {
+  margin: 1.6rem 0 0.4rem;
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--foreground);
+}
+.book-prose ul,
+.book-prose ol {
+  margin: 1.1rem 0;
+  padding-left: 1.4rem;
+}
+.book-prose ul {
+  list-style: disc;
+}
+.book-prose ol {
+  list-style: decimal;
+}
+.book-prose li {
+  margin: 0.45rem 0;
+}
+.book-prose li > p {
+  margin: 0.3rem 0;
+}
+.book-prose blockquote {
+  margin: 1.4rem 0;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  border-left: 2px solid color-mix(in oklab, var(--photon) 55%, var(--border));
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-style: italic;
+}
+.book-prose strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.book-prose em {
+  font-style: italic;
+}
+.book-prose hr {
+  margin: 2.5rem auto;
+  width: 42%;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+/* notation tables — the books' recurring furniture */
+.book-prose table {
+  display: block;
+  overflow-x: auto;
+  width: max-content;
+  max-width: 100%;
+  margin: 1.4rem 0;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  line-height: 1.55;
+}
+.book-prose th,
+.book-prose td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.book-prose th {
+  background: color-mix(in oklab, var(--muted) 55%, transparent);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.book-prose tbody tr:nth-child(odd) td {
+  background: color-mix(in oklab, var(--muted) 30%, transparent);
+}
+/* display equations: centred, breathing, scrollable when long */
+.book-prose .katex-display {
+  margin: 1.35rem 0;
+  padding: 0.25rem 0.4rem;
+  text-align: center;
+}
+.book-prose .katex {
+  font-size: 1.08em;
+}
+/* the manuscript's boxed results */
+.book-prose .book-eq {
+  margin: 1.6rem 0;
+  text-align: center;
+}
+/* the rare equation KaTeX could not typeset */
+.book-prose code,
+.book-prose .math-fallback {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.86em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.3rem;
+  background: color-mix(in oklab, var(--muted) 70%, transparent);
+  color: color-mix(in oklab, var(--foreground) 80%, var(--muted-foreground));
+}
+/* the reader's scrolling pane */
+.book-scroll {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+.book-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.book-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--border) 90%, var(--muted));
+}
+.book-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--photon) 45%, var(--border));
+}
+/* mobile chapter navigation overlay */
+@media (max-width: 767px) {
+  .book-prose {
+    font-size: 1rem;
+  }
+}
+
+/* ----------------------------------------------------------------------
    Laboratory sliders — the thumb becomes an instrument: a photon core
    with a soft halo, so tuning a parameter feels like moving a gauge
    needle rather than a stock form control.

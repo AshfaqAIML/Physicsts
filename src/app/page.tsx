@@ -22,6 +22,7 @@ import { Projects } from "@/components/site/projects";
 import { Publications } from "@/components/site/publications";
 import { ResearchInterests } from "@/components/site/research";
 import { Tex } from "@/components/site/tex";
+import { books } from "@/content/books";
 import { lexiconTerms } from "@/content/lexicon";
 import { notes } from "@/content/notes";
 import { projects } from "@/content/projects";
@@ -105,10 +106,30 @@ const websiteJsonLd = {
   "@type": "WebSite",
   name: "The Physicist",
   description:
-    "A personal portfolio of a physics enthusiast and scientific thinker: research interests, scientific projects, newly written tutorial books readable as PDFs, notes, and an interactive physics laboratory exploring spacetime, quantum mechanics, and the cosmos.",
+    "A personal portfolio of a physics enthusiast and scientific thinker: research interests, scientific projects, two newly written tutorial books readable chapter-by-chapter as tutorials or as downloadable PDF volumes, notes, and an interactive physics laboratory exploring spacetime, quantum mechanics, and the cosmos.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
   inLanguage: "en",
 };
+
+/* The two tutorial books, as the site's own published volumes */
+const booksJsonLd = books.map((book) => ({
+  "@context": "https://schema.org",
+  "@type": "Book",
+  name: `${book.title}: ${book.subtitle}`.replace(/: $/, ""),
+  author: { "@type": "Person", name: "The Physicist" },
+  bookFormat: "https://schema.org/EBook",
+  numberOfPages: book.pages,
+  wordCount: book.words,
+  inLanguage: "en",
+  about: book.discipline,
+  description: book.blurb,
+  url: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com"}#books`,
+  tableOfContents: book.chapters.map((c) => ({
+    "@type": "ListItem",
+    position: Number(book.chapters.indexOf(c)) + 1,
+    name: `Chapter ${c.number}: ${c.title}`,
+  })),
+}));
 
 export default function Home() {
   return (
@@ -117,6 +138,13 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
+      {booksJsonLd.map((bookLd) => (
+        <script
+          key={bookLd.name}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(bookLd) }}
+        />
+      ))}
 
       <a
         href="#about"
